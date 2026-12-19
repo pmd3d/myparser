@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equation-parser"
+version = "0.1.0"
+description = "An equation lexer, parser, and symbolic interpreter."
+requires-python = ">=3.10"
+dependencies = ["sympy>=1.12,<2"]
+
+[tool.setuptools]
+py-modules = ["lexer", "parser", "interpreter"]

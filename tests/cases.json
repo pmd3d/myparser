@@ -1,0 +1,86 @@
+[
+  {
+    "name": "linear equation",
+    "input": "2*x + 3 = 11",
+    "tokens": ["NUMBER(2)", "STAR", "IDENT(x)", "PLUS", "NUMBER(3)", "EQUALS", "NUMBER(11)"],
+    "ast": "Equal(Add(Multiply(2,Variable(x)), 3), Number(11))",
+    "solution": "x = 4"
+  },
+  {
+    "name": "variable-first linear equation with negative solution",
+    "input": "x * 3 + 42 = 21",
+    "tokens": ["IDENT(x)", "STAR", "NUMBER(3)", "PLUS", "NUMBER(42)", "EQUALS", "NUMBER(21)"],
+    "ast": "Equal(Add(Multiply(Variable(x),3), 42), Number(21))",
+    "solution": "x = -7"
+  },
+  {
+    "name": "linear equation with subtraction",
+    "input": "x - 2 = 20",
+    "tokens": ["IDENT(x)", "MINUS", "NUMBER(2)", "EQUALS", "NUMBER(20)"],
+    "ast": "Equal(Subtract(Variable(x), 2), Number(20))",
+    "solution": "x = 22"
+  },
+  {
+    "name": "equation with division by a variable",
+    "input": "40/x = 20",
+    "tokens": ["NUMBER(40)", "SLASH", "IDENT(x)", "EQUALS", "NUMBER(20)"],
+    "ast": "Equal(Divide(40,Variable(x)), Number(20))",
+    "solution": "x = 2"
+  },
+  {
+    "name": "quadratic equation with exponentiation",
+    "input": "x^2 = 100",
+    "tokens": ["IDENT(x)", "CARET", "NUMBER(2)", "EQUALS", "NUMBER(100)"],
+    "ast": "Equal(Power(Variable(x),2), Number(100))",
+    "solution": "x in {-10, 10}"
+  },
+  {
+    "name": "equation with unary negation",
+    "input": "100 = -x",
+    "tokens": ["NUMBER(100)", "EQUALS", "MINUS", "IDENT(x)"],
+    "ast": "Equal(Number(100), Negate(Variable(x)))",
+    "solution": "x = -100"
+  },
+  {
+    "name": "first-order ordinary differential equation",
+    "input": "diff(y(t), t) = 2*y(t)",
+    "tokens": ["IDENT(diff)", "LPAREN", "IDENT(y)", "LPAREN", "IDENT(t)", "RPAREN", "COMMA", "IDENT(t)", "RPAREN", "EQUALS", "NUMBER(2)", "STAR", "IDENT(y)", "LPAREN", "IDENT(t)", "RPAREN"],
+    "ast": "Equal(Derivative(FunctionCall(y, Variable(t)), Variable(t)), Multiply(2,FunctionCall(y, Variable(t))))",
+    "solution": "y(t) = C1*exp(2*t)"
+  },
+  {
+    "name": "intersecting lines",
+    "input": "y = x\ny = -x",
+    "tokens": ["IDENT(y)", "EQUALS", "IDENT(x)", "NEWLINE", "IDENT(y)", "EQUALS", "MINUS", "IDENT(x)"],
+    "ast": "EquationSystem(Equal(Variable(y), Variable(x)), Equal(Variable(y), Negate(Variable(x))))",
+    "solution": "0, 0"
+  },
+  {
+    "name": "linear system with a unique solution",
+    "input": "x + y = 5\nx - y = 1",
+    "tokens": ["IDENT(x)", "PLUS", "IDENT(y)", "EQUALS", "NUMBER(5)", "NEWLINE", "IDENT(x)", "MINUS", "IDENT(y)", "EQUALS", "NUMBER(1)"],
+    "ast": "EquationSystem(Equal(Add(Variable(x), Variable(y)), Number(5)), Equal(Subtract(Variable(x), Variable(y)), Number(1)))",
+    "solution": "3, 2"
+  },
+  {
+    "name": "parallel lines",
+    "input": "y = x\ny = x + 1",
+    "tokens": ["IDENT(y)", "EQUALS", "IDENT(x)", "NEWLINE", "IDENT(y)", "EQUALS", "IDENT(x)", "PLUS", "NUMBER(1)"],
+    "ast": "EquationSystem(Equal(Variable(y), Variable(x)), Equal(Variable(y), Add(Variable(x), 1)))",
+    "solution": "No real solutions"
+  },
+  {
+    "name": "dependent linear system",
+    "input": "y = x\n2*y = 2*x",
+    "tokens": ["IDENT(y)", "EQUALS", "IDENT(x)", "NEWLINE", "NUMBER(2)", "STAR", "IDENT(y)", "EQUALS", "NUMBER(2)", "STAR", "IDENT(x)"],
+    "ast": "EquationSystem(Equal(Variable(y), Variable(x)), Equal(Multiply(2,Variable(y)), Multiply(2,Variable(x))))",
+    "solution": "Infinitely many solutions"
+  },
+  {
+    "name": "nonlinear system with two real solutions",
+    "input": "y = x^2\ny = 4",
+    "tokens": ["IDENT(y)", "EQUALS", "IDENT(x)", "CARET", "NUMBER(2)", "NEWLINE", "IDENT(y)", "EQUALS", "NUMBER(4)"],
+    "ast": "EquationSystem(Equal(Variable(y), Power(Variable(x),2)), Equal(Variable(y), Number(4)))",
+    "solution": "(-2, 4), (2, 4)"
+  }
+]
