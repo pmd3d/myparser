@@ -35,6 +35,13 @@
     "solution": "x in {-10, 10}"
   },
   {
+    "name": "quadratic equation with grouped factors",
+    "input": "(x + 1) * (x - 2) = 0",
+    "tokens": ["LPAREN", "IDENT(x)", "PLUS", "NUMBER(1)", "RPAREN", "STAR", "LPAREN", "IDENT(x)", "MINUS", "NUMBER(2)", "RPAREN", "EQUALS", "NUMBER(0)"],
+    "ast": "Equal(Multiply(Add(Variable(x), 1),Subtract(Variable(x), 2)), Number(0))",
+    "solution": "x in {-1, 2}"
+  },
+  {
     "name": "equation with unary negation",
     "input": "100 = -x",
     "tokens": ["NUMBER(100)", "EQUALS", "MINUS", "IDENT(x)"],
