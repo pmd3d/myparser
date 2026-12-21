@@ -188,6 +188,11 @@ class _Parser:
         return expression
 
     def atom(self) -> Expression:
+        if self.accept("LPAREN") is not None:
+            expression = self.addition()
+            if self.accept("RPAREN") is None:
+                raise self.error("')'")
+            return expression
         token = self.accept("NUMBER")
         if token is not None:
             return Number(int(token.value))
@@ -208,7 +213,7 @@ class _Parser:
             if self.accept("RPAREN") is None:
                 raise self.error("')'")
             return expression
-        raise self.error("a number or identifier")
+        raise self.error("a number, identifier or '('")
 
 
 def parse(tokens: Iterable[Token]) -> Equal | EquationSystem:
