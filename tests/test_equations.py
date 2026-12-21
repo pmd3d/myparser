@@ -34,9 +34,16 @@ class EquationTests(unittest.TestCase):
             tokenize("x % 2 = 1")
 
     def test_invalid_syntax(self):
-        for source in ("", "x", "= 1", "x =", "x + = 2", "x = 1 = 2", "2x = 3"):
+        for source in ("", "x", "= 1", "x =", "x + = 2", "x = 1 = 2", "2x = 3", "(x = 1", "x) = 1", "() = 1", "(x = 1) = 2"):
             with self.subTest(source=source), self.assertRaisesRegex(SyntaxError, "Expected"):
                 parse(tokenize(source))
+
+    def test_grouping_precedence(self):
+        self.assertEqual(
+            parse(tokenize("(-(x + 1))^2 = 4")),
+            Equal(Power(Negate(Add(Variable("x"), Number(1))), Number(2)), Number(4)),
+        )
+        self.assertEqual(solve(parse(tokenize("(-(x + 1))^2 = 4"))), "x in {-3, 1}")
 
     def test_multiple_real_solutions(self):
         self.assertEqual(solve(parse(tokenize("x*x = 4"))), "x in {-2, 2}")
