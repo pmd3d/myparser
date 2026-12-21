@@ -72,6 +72,7 @@ print(solve(parse(tokenize("x^2 = 100"))))  # x in {-10, 10}
 | `40/x = 20` | `x = 2` |
 | `3*x = 1` | `x = 1/3` |
 | `x^2 = 100` | `x in {-10, 10}` |
+| `(x + 1) * (x - 2) = 0` | `x in {-1, 2}` |
 | `x^2 + 1 = 0` | `No real solutions` |
 | `x = x` | `x = any real number` |
 | `diff(y(t), t) = 2*y(t) + 1` | `y(t) = C1*exp(2*t) - 1/2` |
@@ -102,7 +103,7 @@ The project has three independent stages.
    `nonlinsolve`, or `dsolve`, depending on the type of equation.
 
 The lexer recognizes integer literals, case-sensitive identifiers, arithmetic
-operators (`+`, `-`, `*`, `/`, `^`), equality, function-call parentheses,
+operators (`+`, `-`, `*`, `/`, `^`), equality, parentheses,
 commas, and newlines.
 
 The grammar is:
@@ -114,7 +115,7 @@ addition       = multiplication (("+" | "-") multiplication)*
 multiplication = unary (("*" | "/") unary)*
 unary          = "-" unary | power
 power          = atom ("^" unary)?
-atom           = NUMBER | IDENT | function | derivative
+atom           = NUMBER | IDENT | "(" addition ")" | function | derivative
 function       = IDENT "(" addition ")"
 derivative     = "diff" "(" addition "," IDENT ")"
 ```
@@ -124,9 +125,8 @@ negation. Multiplication and division bind more tightly than addition and
 subtraction, and both arithmetic levels associate left to right.
 
 Use explicit multiplication (such as `2*x`) and `^` for exponentiation.
-Parentheses are currently supported for function calls and derivatives.
-Decimal literals, implicit multiplication, grouping parentheses, and blank
-lines between equations are unsupported.
+Parentheses group arithmetic expressions and are also used for function calls and derivatives.
+Decimal literals, implicit multiplication, and blank lines between equations are unsupported.
 
 Invalid characters or syntax raise `SyntaxError` with a location when
 available. Single algebraic equations require exactly one distinct variable,
